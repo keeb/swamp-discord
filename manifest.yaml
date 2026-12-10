@@ -1,14 +1,19 @@
 manifestVersion: 1
 name: "@keeb/discord"
-version: "2026.04.06.1"
-description: "Discord webhook messaging"
+version: "2026.12.10.1"
+description: "Post messages to Discord channels from swamp workflows — via webhook, or as a bot (channel by name, file attachments)."
 repository: https://github.com/keeb/swamp-discord
 labels:
   - discord
   - webhook
   - messaging
   - chat
+platforms: []
+additionalFiles:
+  - README.md
+  - LICENSE.txt
 models:
   - webhook.ts
+  - bot.ts
 skills:
   - discord

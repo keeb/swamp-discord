@@ -1,3 +1,10 @@
+/**
+ * Swamp extension model @keeb/discord/webhook.
+ *
+ * Posts messages to a Discord channel via a webhook URL. Message
+ * content is truncated to Discord's 2000-character limit, and the
+ * post result is stored in the `result` resource.
+ */
 import { z } from "npm:zod@4";
 
 const ResultSchema = z.object({
@@ -10,6 +17,7 @@ const GlobalArgsSchema = z.object({
   webhookUrl: z.string().describe("Discord webhook URL"),
 });
 
+/** Swamp model definition for posting messages to Discord via webhook. */
 export const model = {
   type: "@keeb/discord/webhook",
   version: "2026.02.14.2",
@@ -31,7 +39,7 @@ export const model = {
           "Override the webhook's default username",
         ),
       }),
-      execute: async (args, context) => {
+      execute: async (args, context): Promise<{ dataHandles: unknown[] }> => {
         const { webhookUrl } = context.globalArgs;
 
         // Discord content limit is 2000 characters
